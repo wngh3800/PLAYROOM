@@ -26,15 +26,16 @@ function publicRoom(room) {
   return {
     code: room.code, hostId: room.hostId, phase: room.phase, wager: room.wager,
     targetScore: room.targetScore, questionNumber: room.questionNumber,
-    countdownEndsAt: room.countdownEndsAt,
+    countdownEndsAt: room.countdownEndsAt, pendingCategory: room.pendingQuestion?.category,
     players: [...room.players.values()].map(p => ({id:p.id,nickname:p.nickname,rank:p.rank,score:p.score,answered:p.answered,ready:p.ready})),
-    current: room.current ? {category:room.current.category, clue:room.current.clue, hint:room.current.hint, hintShown:room.current.hintShown, answerShown:room.current.answerShown, answer:room.current.answerShown ? room.current.answer : null, winner:room.current.winner, startedAt:room.current.startedAt} : null,
+    current: room.current ? {category:room.current.category, clue:room.current.clue, hint:room.current.hint, hintShown:room.current.hintShown, answerShown:room.current.answerShown, answer:room.current.answerShown ? room.current.answer : null, winner:room.current.winner, winnerRank:room.current.winnerRank, startedAt:room.current.startedAt} : null,
     lastResult: room.lastResult || null
   };
 }
 const rooms = new Map();
 function emitRoom(room) { io.to(room.code).emit("room:update", publicRoom(room)); }
 function stopTimers(room) {
+  if (room.resultTimer) clearTimeout(room.resultTimer);
   if (room.hintTimer) clearTimeout(room.hintTimer);
   if (room.answerTimer) clearTimeout(room.answerTimer);
   if (room.countdownTimer) clearTimeout(room.countdownTimer);
@@ -54,7 +55,7 @@ function finishGame(room) {
   emitRoom(room);
 }
 function drawQuestion(room) {
-  if (room.questionPool.length === 0) room.questionPool = shuffle(QUESTION_BANK);
+  if (room.questionPool.length === 0) room.questionPool = shuffle(QUESTION_BANK.filter(q=>[...q.answer.replace(/\s/g,"")].filter(c=>/[가-힣]/.test(c)).length>=3));
   return room.questionPool.pop();
 }
 function prepareRound(room) {
@@ -76,7 +77,7 @@ function startQuestion(room) {
   room.current = {category:q.category,clue:initials(q.answer),hint:q.hint,answer:q.answer,aliases:q.aliases||[],hintShown:false,answerShown:false,winner:null,startedAt:Date.now()};
   room.players.forEach(p => { p.answered = false; p.ready = false; });
   room.hintTimer = setTimeout(() => { if(room.current && room.phase === "playing" && !room.current.answerShown) { room.current.hintShown = true; emitRoom(room); } }, 30000);
-  room.answerTimer = setTimeout(() => { if(room.current && room.phase === "playing" && !room.current.answerShown) { room.current.answerShown = true; emitRoom(room); } }, 60000);
+  room.answerTimer = setTimeout(() => { if(room.current && room.phase === "playing" && !room.current.answerShown) { room.current.answerShown = true; emitRoom(room); room.resultTimer=setTimeout(()=>prepareRound(room),2000); } }, 60000);
   emitRoom(room);
 }
 function makeCode() {
@@ -91,7 +92,7 @@ io.on("connection", socket => {
     if (!name) return cb?.({ok:false,error:"닉네임을 입력해 줘."});
     const target = [5,6,7,8].includes(Number(targetScore)) ? Number(targetScore) : 5;
     const code = makeCode();
-    const room = {code,hostId:socket.id,phase:"lobby",wager:String(wager||"").trim(),targetScore:target,questionNumber:0,players:new Map(),questionPool:shuffle(QUESTION_BANK),pendingQuestion:null,current:null,lastResult:null,hintTimer:null,answerTimer:null,countdownTimer:null,countdownEndsAt:null};
+    const room = {code,hostId:socket.id,phase:"lobby",wager:String(wager||"").trim(),targetScore:target,questionNumber:0,players:new Map(),questionPool:shuffle(QUESTION_BANK.filter(q=>[...q.answer.replace(/\s/g,"")].filter(c=>/[가-힣]/.test(c)).length>=3)),pendingQuestion:null,current:null,lastResult:null,hintTimer:null,answerTimer:null,countdownTimer:null,countdownEndsAt:null};
     room.players.set(socket.id,{id:socket.id,nickname:name,rank:String(rank||"사원"),score:0,answered:false,ready:false});
     rooms.set(code,room); socket.join(code); cb?.({ok:true,code,room:publicRoom(room)});
   });
@@ -139,10 +140,10 @@ io.on("connection", socket => {
     if(!r || r.phase!=="playing" || !p || p.answered || !r.current || r.current.answerShown) return cb?.({ok:false,message:"지금은 답안을 제출할 수 없어."});
     const accepted=[r.current.answer,...r.current.aliases].map(normalize);
     if(accepted.includes(normalize(answer)) && normalize(answer)) {
-      p.score++; p.answered=true; r.current.winner=p.nickname;
+      p.score++; p.answered=true; r.current.winner=p.nickname; r.current.winnerRank=p.rank;
       stopTimers(r); r.current.answerShown=true;
       io.to(r.code).emit("answer:correct",{nickname:p.nickname});
-      if(p.score >= r.targetScore) finishGame(r); else emitRoom(r);
+      emitRoom(r); r.resultTimer=setTimeout(()=>{if(p.score>=r.targetScore) finishGame(r); else prepareRound(r);},2000);
       cb?.({ok:true,correct:true});
     } else { p.answered=true; emitRoom(r); cb?.({ok:true,correct:false,message:"아쉬워! 다음 문제를 노려보자."}); }
   });
