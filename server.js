@@ -1,0 +1,162 @@
+const express = require("express");
+const http = require("http");
+const { Server } = require("socket.io");
+const app = express();
+const server = http.createServer(app);
+const io = new Server(server);
+const PORT = process.env.PORT || 3000;
+app.use(express.static("public"));
+
+const QUESTION_BANK = [{"category": "한국 드라마", "answer": "시크릿 가든", "hint": "영혼이 바뀌는 두 남녀의 로맨스를 그린 드라마"}, {"category": "한국 드라마", "answer": "도깨비", "hint": "불멸의 존재와 특별한 운명을 지닌 소녀의 이야기"}, {"category": "한국 드라마", "answer": "응답하라 1988", "hint": "쌍문동 골목 이웃들의 우정과 가족 이야기"}, {"category": "한국 드라마", "answer": "별에서 온 그대", "hint": "먼 곳에서 온 존재와 톱스타의 사랑 이야기"}, {"category": "한국 드라마", "answer": "태양의 후예", "hint": "재난과 임무 현장에서 피어나는 사랑 이야기"}, {"category": "한국 드라마", "answer": "사랑의 불시착", "hint": "뜻밖의 사고로 낯선 지역에 불시착한 인물의 로맨스"}, {"category": "한국 드라마", "answer": "이태원 클라쓰", "hint": "작은 가게에서 시작해 큰 꿈에 도전하는 청춘 이야기"}, {"category": "한국 드라마", "answer": "오징어 게임", "hint": "거액의 상금을 걸고 생존 경쟁을 벌이는 사람들"}, {"category": "한국 드라마", "answer": "더 글로리", "hint": "학창 시절의 상처를 오랜 시간에 걸쳐 되갚는 이야기"}, {"category": "한국 드라마", "answer": "슬기로운 의사생활", "hint": "병원에서 일하는 오랜 친구 다섯 명의 일상"}, {"category": "한국 드라마", "answer": "미스터 션샤인", "hint": "격변기 조선을 배경으로 펼쳐지는 인물들의 이야기"}, {"category": "한국 드라마", "answer": "시그널", "hint": "과거와 현재를 잇는 무전기로 사건을 해결하는 수사극"}, {"category": "한국 드라마", "answer": "킹덤", "hint": "조선 시대를 배경으로 한 좀비 사극"}, {"category": "한국 드라마", "answer": "빈센조", "hint": "이탈리아에서 돌아온 변호사가 펼치는 정의 구현"}, {"category": "한국 드라마", "answer": "갯마을 차차차", "hint": "바닷가 마을에서 만난 치과의사와 만능 해결사의 로맨스"}, {"category": "한국 드라마", "answer": "눈물의 여왕", "hint": "위기를 맞은 부부가 관계를 회복해 가는 이야기"}, {"category": "한국 드라마", "answer": "선재 업고 튀어", "hint": "시간을 거슬러 사랑하는 사람을 구하려는 이야기"}, {"category": "한국 드라마", "answer": "재벌집 막내아들", "hint": "재벌가의 막내로 다시 태어난 인물의 복수극"}, {"category": "한국 드라마", "answer": "이상한 변호사 우영우", "hint": "독특한 시선으로 사건을 해결하는 신입 변호사 이야기"}, {"category": "한국 드라마", "answer": "나의 아저씨", "hint": "삶의 무게를 견디는 두 사람이 서로를 이해하는 이야기"}, {"category": "한국 드라마", "answer": "호텔 델루나", "hint": "특별한 손님들이 머무는 호텔을 운영하는 이야기"}, {"category": "한국 드라마", "answer": "펜트하우스", "hint": "상류층의 욕망과 복수가 얽힌 이야기"}, {"category": "한국 드라마", "answer": "부부의 세계", "hint": "완벽해 보이던 결혼 생활이 무너지는 이야기"}, {"category": "한국 드라마", "answer": "스카이 캐슬", "hint": "명문대 입시를 둘러싼 가족들의 욕망과 경쟁"}, {"category": "한국 드라마", "answer": "킹더랜드", "hint": "호텔을 배경으로 펼쳐지는 로맨틱 코미디"}, {"category": "한국 드라마", "answer": "무빙", "hint": "초능력을 숨긴 아이들과 부모들의 이야기"}, {"category": "한국 드라마", "answer": "약한영웅", "hint": "학교 폭력에 맞서는 조용한 모범생의 이야기"}, {"category": "한국 드라마", "answer": "정신병동에도 아침이 와요", "hint": "정신건강의학과 병동에서 만나는 사람들의 이야기"}, {"category": "해외 유명 영화", "answer": "타이타닉", "hint": "초호화 여객선의 침몰 사고를 배경으로 한 사랑 이야기"}, {"category": "해외 유명 영화", "answer": "아바타", "hint": "푸른 피부의 종족이 사는 행성에서 벌어지는 모험"}, {"category": "해외 유명 영화", "answer": "겨울왕국", "hint": "얼음 마법을 가진 공주와 동생의 모험"}, {"category": "해외 유명 영화", "answer": "인셉션", "hint": "꿈속에 들어가 생각을 심는 작전을 다룬 영화"}, {"category": "해외 유명 영화", "answer": "인터스텔라", "hint": "인류의 미래를 위해 우주로 떠나는 탐험"}, {"category": "해외 유명 영화", "answer": "해리 포터", "hint": "마법 학교에 입학한 소년의 성장과 모험"}, {"category": "해외 유명 영화", "answer": "반지의 제왕", "hint": "절대적인 힘을 지닌 물건을 파괴하려는 여정"}, {"category": "해외 유명 영화", "answer": "어벤져스", "hint": "여러 영웅이 힘을 합쳐 지구를 지키는 이야기"}, {"category": "해외 유명 영화", "answer": "아이언맨", "hint": "천재 발명가가 첨단 슈트를 입고 영웅이 되는 이야기"}, {"category": "해외 유명 영화", "answer": "쥬라기 공원", "hint": "멸종한 거대 파충류를 되살린 테마파크의 위기"}, {"category": "해외 유명 영화", "answer": "포레스트 검프", "hint": "한 남자의 인생을 통해 현대사의 장면을 돌아보는 영화"}, {"category": "해외 유명 영화", "answer": "쇼생크 탈출", "hint": "억울하게 수감된 남자가 희망을 잃지 않는 이야기"}, {"category": "해외 유명 영화", "answer": "라라랜드", "hint": "배우와 재즈 음악가의 사랑과 꿈을 그린 뮤지컬 영화"}, {"category": "해외 유명 영화", "answer": "기생충", "hint": "두 가족의 만남으로 벌어지는 예측 불가한 사건"}, {"category": "해외 유명 영화", "answer": "매트릭스", "hint": "현실이라고 믿었던 세계의 진실을 깨닫는 이야기"}, {"category": "해외 유명 영화", "answer": "센과 치히로의 행방불명", "hint": "신비한 세계에 들어간 소녀가 가족을 구하려는 모험"}, {"category": "해외 유명 영화", "answer": "토이 스토리", "hint": "사람이 없을 때 살아 움직이는 장난감들의 이야기"}, {"category": "해외 유명 영화", "answer": "코코", "hint": "음악을 사랑하는 소년이 사후 세계를 여행하는 이야기"}, {"category": "해외 유명 영화", "answer": "업", "hint": "풍선으로 집을 띄워 모험을 떠나는 노인의 이야기"}, {"category": "해외 유명 영화", "answer": "인사이드 아웃", "hint": "한 아이의 마음속 감정들이 주인공인 애니메이션 영화"}, {"category": "해외 유명 영화", "answer": "스파이더맨", "hint": "거미의 능력을 얻은 청년이 도시를 지키는 이야기"}, {"category": "해외 유명 영화", "answer": "탑건", "hint": "전투기 조종사들의 훈련과 우정을 그린 영화"}, {"category": "해외 유명 영화", "answer": "글래디에이터", "hint": "고대 로마를 배경으로 한 검투사의 복수극"}, {"category": "해외 유명 영화", "answer": "알라딘", "hint": "마법 램프와 소원을 들어주는 요정이 등장하는 모험"}, {"category": "해외 유명 영화", "answer": "미녀와 야수", "hint": "저주에 걸린 성에서 시작되는 사랑 이야기"}, {"category": "해외 유명 영화", "answer": "악마는 프라다를 입는다", "hint": "패션 잡지사에 입사한 신입 직원의 성장 이야기"}, {"category": "해외 유명 영화", "answer": "보헤미안 랩소디", "hint": "전설적인 록 밴드의 음악과 삶을 다룬 영화"}, {"category": "해외 유명 영화", "answer": "위대한 쇼맨", "hint": "대중을 사로잡는 공연을 만든 인물의 이야기"}, {"category": "음식", "answer": "김치찌개", "hint": "잘 익은 발효 채소와 돼지고기 등을 넣어 끓인 국물 요리"}, {"category": "음식", "answer": "비빔밥", "hint": "여러 나물과 밥을 양념장에 비벼 먹는 음식"}, {"category": "음식", "answer": "불고기", "hint": "얇게 썬 고기를 달콤짭짤한 양념에 재워 구운 요리"}, {"category": "음식", "answer": "떡볶이", "hint": "쫄깃한 떡을 매콤한 양념에 볶거나 끓인 길거리 음식"}, {"category": "음식", "answer": "김밥", "hint": "밥과 여러 재료를 김으로 말아 썬 음식"}, {"category": "음식", "answer": "삼겹살", "hint": "돼지고기의 특정 부위를 불판에 구워 먹는 요리"}, {"category": "음식", "answer": "냉면", "hint": "차갑게 식힌 육수나 양념에 면을 말아 먹는 음식"}, {"category": "음식", "answer": "잡채", "hint": "당면과 채소, 고기 등을 함께 볶아 만든 요리"}, {"category": "음식", "answer": "된장찌개", "hint": "발효 콩 장과 채소를 넣고 끓인 한국식 찌개"}, {"category": "음식", "answer": "갈비찜", "hint": "갈비를 간장 양념과 함께 부드럽게 오래 익힌 요리"}, {"category": "음식", "answer": "파스타", "hint": "밀가루 반죽으로 만든 면을 소스와 곁들이는 이탈리아 음식"}, {"category": "음식", "answer": "피자", "hint": "납작한 반죽 위에 소스와 치즈, 토핑을 올려 구운 음식"}, {"category": "음식", "answer": "햄버거", "hint": "빵 사이에 패티와 채소 등을 넣어 먹는 음식"}, {"category": "음식", "answer": "초밥", "hint": "식초로 간한 밥 위에 생선이나 재료를 올린 일본 음식"}, {"category": "음식", "answer": "라멘", "hint": "진한 국물과 면, 고명을 함께 즐기는 일본식 면 요리"}, {"category": "음식", "answer": "마라탕", "hint": "얼얼하고 매운 향신료 국물에 여러 재료를 넣어 끓인 음식"}, {"category": "음식", "answer": "탕수육", "hint": "튀긴 고기에 새콤달콤한 소스를 곁들이는 중화요리"}, {"category": "음식", "answer": "짜장면", "hint": "춘장으로 만든 소스를 면에 비벼 먹는 음식"}, {"category": "음식", "answer": "양념치킨", "hint": "튀긴 닭에 달콤하거나 매콤한 양념을 입힌 음식"}, {"category": "음식", "answer": "프렌치토스트", "hint": "달걀물을 입힌 빵을 팬에 구워 만드는 아침 메뉴"}, {"category": "음식", "answer": "팬케이크", "hint": "밀가루 반죽을 둥글고 납작하게 부쳐 시럽과 먹는 음식"}, {"category": "음식", "answer": "크루아상", "hint": "겹겹이 접은 반죽을 구워 만든 초승달 모양 빵"}, {"category": "음식", "answer": "티라미수", "hint": "커피에 적신 시트와 크림을 층층이 쌓은 디저트"}, {"category": "음식", "answer": "마카롱", "hint": "두 개의 머랭 쿠키 사이에 필링을 넣은 프랑스 디저트"}, {"category": "음식", "answer": "고르곤졸라 피자", "hint": "푸른 곰팡이 치즈의 풍미가 특징인 이탈리아식 피자"}, {"category": "음식", "answer": "팟타이", "hint": "쌀국수와 새우, 달걀 등을 볶아 만든 태국 음식"}, {"category": "음식", "answer": "쌀국수", "hint": "향긋한 육수에 쌀로 만든 면을 넣어 먹는 베트남 음식"}, {"category": "음식", "answer": "에그타르트", "hint": "달걀 커스터드 필링을 바삭한 페이스트리에 담아 구운 디저트"}, {"category": "애니메이션", "answer": "짱구는 못말려", "hint": "엉뚱한 다섯 살 어린이와 가족의 일상을 그린 작품"}, {"category": "애니메이션", "answer": "명탐정 코난", "hint": "작아진 고등학생 탐정이 사건을 해결하는 이야기"}, {"category": "애니메이션", "answer": "원피스", "hint": "해적들이 전설의 보물을 찾아 바다를 누비는 모험"}, {"category": "애니메이션", "answer": "귀멸의 칼날", "hint": "가족을 잃은 소년이 특별한 검술 조직에 들어가는 이야기"}, {"category": "애니메이션", "answer": "진격의 거인", "hint": "거대한 존재로부터 인류를 지키려는 사람들의 이야기"}, {"category": "애니메이션", "answer": "나루토", "hint": "마을 최고의 지도자를 꿈꾸는 닌자 소년의 성장"}, {"category": "애니메이션", "answer": "드래곤볼", "hint": "신비한 구슬을 찾아 떠나는 무술 소년의 모험"}, {"category": "애니메이션", "answer": "포켓몬스터", "hint": "몬스터를 모으고 훈련해 최고의 트레이너를 꿈꾸는 이야기"}, {"category": "애니메이션", "answer": "슬램덩크", "hint": "농구를 통해 성장하는 고등학생들의 이야기"}, {"category": "애니메이션", "answer": "하이큐", "hint": "배구를 사랑하는 소년들이 팀으로 성장하는 이야기"}, {"category": "애니메이션", "answer": "주술회전", "hint": "저주와 싸우는 주술사들의 이야기"}, {"category": "애니메이션", "answer": "스파이 패밀리", "hint": "각자의 비밀을 가진 사람들이 임시 가족이 되는 이야기"}, {"category": "애니메이션", "answer": "도라에몽", "hint": "미래에서 온 로봇 고양이가 도구로 친구를 돕는 이야기"}, {"category": "애니메이션", "answer": "세일러문", "hint": "달의 힘을 지닌 소녀들이 악에 맞서는 이야기"}, {"category": "애니메이션", "answer": "이웃집 토토로", "hint": "시골로 이사 온 자매가 숲의 신비한 존재를 만나는 이야기"}, {"category": "애니메이션", "answer": "하울의 움직이는 성", "hint": "마법사의 성에 들어간 소녀의 모험과 사랑"}, {"category": "애니메이션", "answer": "너의 이름은", "hint": "서로 몸이 바뀌는 두 청소년의 인연을 그린 작품"}, {"category": "애니메이션", "answer": "날씨의 아이", "hint": "날씨를 바꾸는 힘을 지닌 소녀와 소년의 이야기"}, {"category": "애니메이션", "answer": "센과 치히로의 행방불명", "hint": "신들의 세계에 갇힌 소녀가 집으로 돌아가려는 이야기"}, {"category": "애니메이션", "answer": "모노노케 히메", "hint": "숲의 신들과 인간의 갈등을 그린 작품"}, {"category": "애니메이션", "answer": "귀를 기울이면", "hint": "책을 좋아하는 소녀가 꿈과 사랑을 찾아가는 이야기"}, {"category": "애니메이션", "answer": "카드캡터 체리", "hint": "마법의 카드를 모으는 소녀의 모험"}, {"category": "애니메이션", "answer": "베이블레이드", "hint": "팽이 대결을 통해 우정을 쌓는 선수들의 이야기"}, {"category": "애니메이션", "answer": "캐치 티니핑", "hint": "작고 귀여운 요정들을 찾아 나서는 소녀의 이야기"}, {"category": "애니메이션", "answer": "안녕 자두야", "hint": "가족과 친구 사이에서 벌어지는 어린이의 일상"}, {"category": "애니메이션", "answer": "검정고무신", "hint": "옛날 서울을 배경으로 한 형제의 추억 이야기"}, {"category": "애니메이션", "answer": "아기공룡 둘리", "hint": "서울의 한 가정에 얹혀살게 된 아기 공룡의 소동"}, {"category": "애니메이션", "answer": "명탐정 코난: 베이커가의 망령", "hint": "가상현실 게임 속에서 펼쳐지는 탐정의 모험"}];
+const CHO = ["ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ","ㅅ","ㅆ","ㅇ","ㅈ","ㅉ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
+function initials(s) {
+  return [...s.replace(/\s/g, "")].map(ch => {
+    const code = ch.charCodeAt(0) - 0xAC00;
+    if (code < 0 || code > 11171) return ch;
+    return CHO[Math.floor(code / 588)];
+  }).join("");
+}
+function normalize(s) { return String(s || "").toLowerCase().replace(/\s/g, "").replace(/[·ㆍ.,!?'"“”‘’\-_:]/g, ""); }
+function shuffle(items) {
+  const a = [...items];
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function publicRoom(room) {
+  return {
+    code: room.code, hostId: room.hostId, phase: room.phase, wager: room.wager,
+    targetScore: room.targetScore, questionNumber: room.questionNumber,
+    countdownEndsAt: room.countdownEndsAt,
+    players: [...room.players.values()].map(p => ({id:p.id,nickname:p.nickname,rank:p.rank,score:p.score,answered:p.answered,ready:p.ready})),
+    current: room.current ? {category:room.current.category, clue:room.current.clue, hint:room.current.hint, hintShown:room.current.hintShown, answerShown:room.current.answerShown, answer:room.current.answerShown ? room.current.answer : null, winner:room.current.winner, startedAt:room.current.startedAt} : null,
+    lastResult: room.lastResult || null
+  };
+}
+const rooms = new Map();
+function emitRoom(room) { io.to(room.code).emit("room:update", publicRoom(room)); }
+function stopTimers(room) {
+  if (room.hintTimer) clearTimeout(room.hintTimer);
+  if (room.answerTimer) clearTimeout(room.answerTimer);
+  if (room.countdownTimer) clearTimeout(room.countdownTimer);
+  room.hintTimer = null; room.answerTimer = null; room.countdownTimer = null;
+}
+function finishGame(room) {
+  stopTimers(room);
+  room.phase = "finished";
+  const players = [...room.players.values()].sort((a,b)=>b.score-a.score);
+  const top = players[0]?.score ?? 0;
+  const bottom = players[players.length-1]?.score ?? 0;
+  room.lastResult = {
+    winners: players.filter(p=>p.score===top).map(p=>p.nickname),
+    losers: players.filter(p=>p.score===bottom).map(p=>p.nickname),
+    ranking: players.map((p,i)=>({rank:i+1,nickname:p.nickname,rankName:p.rank,score:p.score}))
+  };
+  emitRoom(room);
+}
+function drawQuestion(room) {
+  if (room.questionPool.length === 0) room.questionPool = shuffle(QUESTION_BANK);
+  return room.questionPool.pop();
+}
+function prepareRound(room) {
+  stopTimers(room);
+  room.phase = "ready";
+  room.questionNumber += 1;
+  room.pendingQuestion = drawQuestion(room);
+  room.current = null;
+  room.countdownEndsAt = null;
+  room.players.forEach(p => { p.ready = false; p.answered = false; });
+  emitRoom(room);
+}
+function startQuestion(room) {
+  const q = room.pendingQuestion;
+  if (!q) return prepareRound(room);
+  room.pendingQuestion = null;
+  room.phase = "playing";
+  room.countdownEndsAt = null;
+  room.current = {category:q.category,clue:initials(q.answer),hint:q.hint,answer:q.answer,aliases:q.aliases||[],hintShown:false,answerShown:false,winner:null,startedAt:Date.now()};
+  room.players.forEach(p => { p.answered = false; p.ready = false; });
+  room.hintTimer = setTimeout(() => { if(room.current && room.phase === "playing" && !room.current.answerShown) { room.current.hintShown = true; emitRoom(room); } }, 60000);
+  room.answerTimer = setTimeout(() => { if(room.current && room.phase === "playing" && !room.current.answerShown) { room.current.answerShown = true; emitRoom(room); } }, 120000);
+  emitRoom(room);
+}
+function makeCode() {
+  let code;
+  do { code = Math.random().toString(36).slice(2,6).toUpperCase(); } while (rooms.has(code));
+  return code;
+}
+
+io.on("connection", socket => {
+  socket.on("room:create", ({nickname,rank,wager,targetScore}, cb) => {
+    const name = String(nickname || "").trim().slice(0,12);
+    if (!name) return cb?.({ok:false,error:"닉네임을 입력해 줘."});
+    const target = [5,6,7,8].includes(Number(targetScore)) ? Number(targetScore) : 5;
+    const code = makeCode();
+    const room = {code,hostId:socket.id,phase:"lobby",wager:String(wager||"").trim(),targetScore:target,questionNumber:0,players:new Map(),questionPool:shuffle(QUESTION_BANK),pendingQuestion:null,current:null,lastResult:null,hintTimer:null,answerTimer:null,countdownTimer:null,countdownEndsAt:null};
+    room.players.set(socket.id,{id:socket.id,nickname:name,rank:String(rank||"사원"),score:0,answered:false,ready:false});
+    rooms.set(code,room); socket.join(code); cb?.({ok:true,code,room:publicRoom(room)});
+  });
+  socket.on("room:join", ({code,nickname,rank}, cb) => {
+    const room = rooms.get(String(code||"").toUpperCase());
+    if (!room) return cb?.({ok:false,error:"방을 찾을 수 없어. 초대 코드를 확인해 줘."});
+    if (room.phase !== "lobby") return cb?.({ok:false,error:"이미 게임이 시작된 방이야."});
+    if (room.players.size >= 20) return cb?.({ok:false,error:"최대 20명까지 참여할 수 있어."});
+    const name = String(nickname||"").trim().slice(0,12);
+    if (!name) return cb?.({ok:false,error:"닉네임을 입력해 줘."});
+    if ([...room.players.values()].some(p=>p.nickname===name)) return cb?.({ok:false,error:"이미 사용 중인 닉네임이야."});
+    room.players.set(socket.id,{id:socket.id,nickname:name,rank:String(rank||"사원"),score:0,answered:false,ready:false});
+    socket.join(room.code); emitRoom(room); cb?.({ok:true,room:publicRoom(room)});
+  });
+  socket.on("room:sync", ({code}, cb) => { const r=rooms.get(String(code||"").toUpperCase()); if(r && r.players.has(socket.id)) cb?.({ok:true,room:publicRoom(r)}); else cb?.({ok:false}); });
+  socket.on("game:start", ({code}, cb) => {
+    const r=rooms.get(String(code||"").toUpperCase());
+    if(!r || r.hostId!==socket.id || r.phase!=="lobby") return cb?.({ok:false,message:"방장만 게임을 시작할 수 있어."});
+    prepareRound(r); cb?.({ok:true});
+  });
+  socket.on("round:ready", ({code,ready}, cb) => {
+    const r=rooms.get(String(code||"").toUpperCase()), p=r?.players.get(socket.id);
+    if(!r || r.phase!=="ready" || !p) return cb?.({ok:false});
+    p.ready = ready === false ? false : true;
+    emitRoom(r); cb?.({ok:true,ready:p.ready});
+  });
+  socket.on("countdown:start", ({code}, cb) => {
+    const r=rooms.get(String(code||"").toUpperCase());
+    if(!r || r.hostId!==socket.id || r.phase!=="ready") return cb?.({ok:false,message:"방장만 카운트다운을 시작할 수 있어."});
+    const everyoneReady = r.players.size > 0 && [...r.players.values()].every(p=>p.ready);
+    if(!everyoneReady) return cb?.({ok:false,message:"아직 준비하지 않은 참가자가 있어."});
+    r.phase = "countdown";
+    r.countdownEndsAt = Date.now() + 3000;
+    emitRoom(r);
+    r.countdownTimer = setTimeout(() => { if(r.phase === "countdown") startQuestion(r); }, 3000);
+    cb?.({ok:true});
+  });
+  socket.on("answer:submit", ({code,answer}, cb) => {
+    const r=rooms.get(String(code||"").toUpperCase()), p=r?.players.get(socket.id);
+    if(!r || r.phase!=="playing" || !p || p.answered || !r.current || r.current.answerShown) return cb?.({ok:false,message:"지금은 답안을 제출할 수 없어."});
+    const accepted=[r.current.answer,...r.current.aliases].map(normalize);
+    if(accepted.includes(normalize(answer)) && normalize(answer)) {
+      p.score++; p.answered=true; r.current.winner=p.nickname;
+      stopTimers(r); r.current.answerShown=true;
+      io.to(r.code).emit("answer:correct",{nickname:p.nickname});
+      if(p.score >= r.targetScore) finishGame(r); else emitRoom(r);
+      cb?.({ok:true,correct:true});
+    } else { p.answered=true; emitRoom(r); cb?.({ok:true,correct:false,message:"아쉬워! 다음 문제를 노려보자."}); }
+  });
+  socket.on("game:next", ({code}, cb) => {
+    const r=rooms.get(String(code||"").toUpperCase());
+    if(!r || r.hostId!==socket.id || r.phase!=="playing" || !r.current?.answerShown) return cb?.({ok:false,message:"정답 공개 후 다음 문제를 진행할 수 있어."});
+    prepareRound(r); cb?.({ok:true});
+  });
+  socket.on("game:reveal", ({code}, cb) => {
+    const r=rooms.get(String(code||"").toUpperCase());
+    if(!r || r.hostId!==socket.id || r.phase!=="playing" || !r.current) return cb?.({ok:false});
+    stopTimers(r); r.current.answerShown=true; emitRoom(r); cb?.({ok:true});
+  });
+  socket.on("disconnect", () => {
+    for(const r of rooms.values()) if(r.players.has(socket.id)) {
+      r.players.delete(socket.id);
+      if(r.hostId===socket.id) { const next=r.players.keys().next(); if(!next.done) r.hostId=next.value; }
+      if(r.players.size===0) { stopTimers(r); rooms.delete(r.code); } else emitRoom(r);
+    }
+  });
+});
+server.listen(PORT,"0.0.0.0",()=>console.log(`PLAYROOM running on http://localhost:${PORT}`));
