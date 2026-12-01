@@ -54,9 +54,19 @@ function finishGame(room) {
   };
   emitRoom(room);
 }
+const recentQuestions = new Map();
 function drawQuestion(room) {
-  if (room.questionPool.length === 0) room.questionPool = shuffle(QUESTION_BANK.filter(q=>[...q.answer.replace(/\s/g,"")].filter(c=>/[가-힣]/.test(c)).length>=3));
-  return room.questionPool.pop();
+  const key = room.hostId;
+  const bank = room.questionBank || QUESTION_BANK.filter(q=>[...q.answer].filter(c=>/[가-힣]/.test(c)).length>=3);
+  const id = q => q.category + "|" + (q.clue || q.answer);
+  let seen = recentQuestions.get(key) || new Set();
+  let available = bank.filter(q=>!seen.has(id(q)));
+  if (!available.length) { seen = new Set(); available = bank; }
+  const q = shuffle(available)[0];
+  if (!q) return null;
+  seen.add(id(q));
+  recentQuestions.set(key,seen);
+  return q;
 }
 function prepareRound(room) {
   stopTimers(room);
@@ -158,6 +168,7 @@ io.on("connection", socket => {
     stopTimers(r); r.current.answerShown=true; emitRoom(r); cb?.({ok:true});
   });
   socket.on("disconnect", () => {
+    recentQuestions.delete(socket.id);
     for(const r of rooms.values()) if(r.players.has(socket.id)) {
       r.players.delete(socket.id);
       if(r.hostId===socket.id) { const next=r.players.keys().next(); if(!next.done) r.hostId=next.value; }
