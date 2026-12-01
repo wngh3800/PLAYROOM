@@ -1,0 +1,170 @@
+[
+  {
+    "type": "general",
+    "category": "상식",
+    "clue": "대한민국의 수도",
+    "answer": "서울",
+    "hint": "한강이 흐르는 도시",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "상식",
+    "clue": "태양계에서 가장 큰 행성",
+    "answer": "목성",
+    "hint": "거대한 가스 행성",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "상식",
+    "clue": "물의 화학식",
+    "answer": "H2O",
+    "hint": "수소와 산소로 구성",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "상식",
+    "clue": "한글을 창제한 왕",
+    "answer": "세종대왕",
+    "hint": "조선의 네 번째 왕",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "상식",
+    "clue": "호주의 수도",
+    "answer": "캔버라",
+    "hint": "시드니가 아닌 계획도시",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "상식",
+    "clue": "세계에서 가장 넓은 대양",
+    "answer": "태평양",
+    "hint": "아시아와 아메리카 사이",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "상식",
+    "clue": "금의 원소 기호",
+    "answer": "Au",
+    "hint": "라틴어 aurum에서 유래",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "상식",
+    "clue": "지구의 자연 위성",
+    "answer": "달",
+    "hint": "밤하늘에서 위상이 변함",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "상식",
+    "clue": "프랑스의 수도",
+    "answer": "파리",
+    "hint": "에펠탑이 있는 도시",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "상식",
+    "clue": "피라미드로 유명한 아프리카 국가",
+    "answer": "이집트",
+    "hint": "나일강이 흐르는 나라",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "상식",
+    "clue": "삼각형의 내각의 합은 몇 도?",
+    "answer": "180",
+    "hint": "직각 두 개의 합",
+    "aliases": [
+      "180도"
+    ]
+  },
+  {
+    "type": "general",
+    "category": "상식",
+    "clue": "올림픽 오륜기의 고리 개수",
+    "answer": "5",
+    "hint": "한 손의 손가락 수",
+    "aliases": [
+      "5개",
+      "다섯"
+    ]
+  },
+  {
+    "type": "general",
+    "category": "상식",
+    "clue": "인체에서 혈액을 순환시키는 기관",
+    "answer": "심장",
+    "hint": "가슴에서 박동하는 기관",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "상식",
+    "clue": "광합성에 필요한 기체 중 식물이 흡수하는 것은?",
+    "answer": "이산화탄소",
+    "hint": "탄소와 산소로 구성",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "상식",
+    "clue": "모나리자를 그린 화가",
+    "answer": "레오나르도 다빈치",
+    "hint": "르네상스 시대의 예술가",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "상식",
+    "clue": "일본의 수도",
+    "answer": "도쿄",
+    "hint": "혼슈에 위치한 대도시",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "상식",
+    "clue": "지구 대기에 가장 많은 기체",
+    "answer": "질소",
+    "hint": "원소 기호 N",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "상식",
+    "clue": "세계에서 가장 높은 산",
+    "answer": "에베레스트",
+    "hint": "히말라야에 위치",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "상식",
+    "clue": "빛의 삼원색 중 빨강과 파랑 외 하나",
+    "answer": "초록",
+    "hint": "풀잎의 색",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "상식",
+    "clue": "1킬로미터는 몇 미터?",
+    "answer": "1000",
+    "hint": "10의 세제곱",
+    "aliases": [
+      "1000미터",
+      "천"
+    ]
+  }
+]
