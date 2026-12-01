@@ -1,170 +1,1688 @@
 [
   {
     "type": "general",
-    "category": "상식",
-    "clue": "대한민국의 수도",
+    "category": "세계 수도",
+    "clue": "대한민국의 수도는?",
     "answer": "서울",
-    "hint": "한강이 흐르는 도시",
+    "hint": "한강",
     "aliases": []
   },
   {
     "type": "general",
-    "category": "상식",
-    "clue": "태양계에서 가장 큰 행성",
-    "answer": "목성",
-    "hint": "거대한 가스 행성",
-    "aliases": []
-  },
-  {
-    "type": "general",
-    "category": "상식",
-    "clue": "물의 화학식",
-    "answer": "H2O",
-    "hint": "수소와 산소로 구성",
-    "aliases": []
-  },
-  {
-    "type": "general",
-    "category": "상식",
-    "clue": "한글을 창제한 왕",
-    "answer": "세종대왕",
-    "hint": "조선의 네 번째 왕",
-    "aliases": []
-  },
-  {
-    "type": "general",
-    "category": "상식",
-    "clue": "호주의 수도",
-    "answer": "캔버라",
-    "hint": "시드니가 아닌 계획도시",
-    "aliases": []
-  },
-  {
-    "type": "general",
-    "category": "상식",
-    "clue": "세계에서 가장 넓은 대양",
-    "answer": "태평양",
-    "hint": "아시아와 아메리카 사이",
-    "aliases": []
-  },
-  {
-    "type": "general",
-    "category": "상식",
-    "clue": "금의 원소 기호",
-    "answer": "Au",
-    "hint": "라틴어 aurum에서 유래",
-    "aliases": []
-  },
-  {
-    "type": "general",
-    "category": "상식",
-    "clue": "지구의 자연 위성",
-    "answer": "달",
-    "hint": "밤하늘에서 위상이 변함",
-    "aliases": []
-  },
-  {
-    "type": "general",
-    "category": "상식",
-    "clue": "프랑스의 수도",
-    "answer": "파리",
-    "hint": "에펠탑이 있는 도시",
-    "aliases": []
-  },
-  {
-    "type": "general",
-    "category": "상식",
-    "clue": "피라미드로 유명한 아프리카 국가",
-    "answer": "이집트",
-    "hint": "나일강이 흐르는 나라",
-    "aliases": []
-  },
-  {
-    "type": "general",
-    "category": "상식",
-    "clue": "삼각형의 내각의 합은 몇 도?",
-    "answer": "180",
-    "hint": "직각 두 개의 합",
-    "aliases": [
-      "180도"
-    ]
-  },
-  {
-    "type": "general",
-    "category": "상식",
-    "clue": "올림픽 오륜기의 고리 개수",
-    "answer": "5",
-    "hint": "한 손의 손가락 수",
-    "aliases": [
-      "5개",
-      "다섯"
-    ]
-  },
-  {
-    "type": "general",
-    "category": "상식",
-    "clue": "인체에서 혈액을 순환시키는 기관",
-    "answer": "심장",
-    "hint": "가슴에서 박동하는 기관",
-    "aliases": []
-  },
-  {
-    "type": "general",
-    "category": "상식",
-    "clue": "광합성에 필요한 기체 중 식물이 흡수하는 것은?",
-    "answer": "이산화탄소",
-    "hint": "탄소와 산소로 구성",
-    "aliases": []
-  },
-  {
-    "type": "general",
-    "category": "상식",
-    "clue": "모나리자를 그린 화가",
-    "answer": "레오나르도 다빈치",
-    "hint": "르네상스 시대의 예술가",
-    "aliases": []
-  },
-  {
-    "type": "general",
-    "category": "상식",
-    "clue": "일본의 수도",
+    "category": "세계 수도",
+    "clue": "일본의 수도는?",
     "answer": "도쿄",
-    "hint": "혼슈에 위치한 대도시",
+    "hint": "혼슈",
     "aliases": []
   },
   {
     "type": "general",
-    "category": "상식",
-    "clue": "지구 대기에 가장 많은 기체",
+    "category": "세계 수도",
+    "clue": "중국의 수도는?",
+    "answer": "베이징",
+    "hint": "자금성",
+    "aliases": [
+      "북경"
+    ]
+  },
+  {
+    "type": "general",
+    "category": "세계 수도",
+    "clue": "프랑스의 수도는?",
+    "answer": "파리",
+    "hint": "센강",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "세계 수도",
+    "clue": "영국의 수도는?",
+    "answer": "런던",
+    "hint": "템스강",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "세계 수도",
+    "clue": "독일의 수도는?",
+    "answer": "베를린",
+    "hint": "브란덴부르크 문",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "세계 수도",
+    "clue": "이탈리아의 수도는?",
+    "answer": "로마",
+    "hint": "콜로세움",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "세계 수도",
+    "clue": "스페인의 수도는?",
+    "answer": "마드리드",
+    "hint": "이베리아반도 중앙",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "세계 수도",
+    "clue": "포르투갈의 수도는?",
+    "answer": "리스본",
+    "hint": "테주강",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "세계 수도",
+    "clue": "캐나다의 수도는?",
+    "answer": "오타와",
+    "hint": "온타리오주",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "세계 수도",
+    "clue": "미국의 수도는?",
+    "answer": "워싱턴 DC",
+    "hint": "백악관",
+    "aliases": [
+      "워싱턴",
+      "워싱턴디씨"
+    ]
+  },
+  {
+    "type": "general",
+    "category": "세계 수도",
+    "clue": "호주의 수도는?",
+    "answer": "캔버라",
+    "hint": "계획도시",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "세계 수도",
+    "clue": "뉴질랜드의 수도는?",
+    "answer": "웰링턴",
+    "hint": "북섬 남단",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "세계 수도",
+    "clue": "태국의 수도는?",
+    "answer": "방콕",
+    "hint": "짜오프라야강",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "세계 수도",
+    "clue": "베트남의 수도는?",
+    "answer": "하노이",
+    "hint": "홍강",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "세계 수도",
+    "clue": "필리핀의 수도는?",
+    "answer": "마닐라",
+    "hint": "루손섬",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "세계 수도",
+    "clue": "인도의 수도는?",
+    "answer": "뉴델리",
+    "hint": "북부의 계획도시",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "세계 수도",
+    "clue": "이집트의 수도는?",
+    "answer": "카이로",
+    "hint": "나일강",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "세계 수도",
+    "clue": "그리스의 수도는?",
+    "answer": "아테네",
+    "hint": "아크로폴리스",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "세계 수도",
+    "clue": "노르웨이의 수도는?",
+    "answer": "오슬로",
+    "hint": "피오르",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "세계 수도",
+    "clue": "스웨덴의 수도는?",
+    "answer": "스톡홀름",
+    "hint": "발트해",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "세계 수도",
+    "clue": "핀란드의 수도는?",
+    "answer": "헬싱키",
+    "hint": "핀란드만",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "세계 수도",
+    "clue": "덴마크의 수도는?",
+    "answer": "코펜하겐",
+    "hint": "인어공주 동상",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "세계 수도",
+    "clue": "폴란드의 수도는?",
+    "answer": "바르샤바",
+    "hint": "비스와강",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "세계 수도",
+    "clue": "체코의 수도는?",
+    "answer": "프라하",
+    "hint": "카를교",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "세계 수도",
+    "clue": "오스트리아의 수도는?",
+    "answer": "빈",
+    "hint": "음악의 도시",
+    "aliases": [
+      "비엔나"
+    ]
+  },
+  {
+    "type": "general",
+    "category": "세계 수도",
+    "clue": "헝가리의 수도는?",
+    "answer": "부다페스트",
+    "hint": "다뉴브강",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "세계 수도",
+    "clue": "브라질의 수도는?",
+    "answer": "브라질리아",
+    "hint": "계획도시",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "세계 수도",
+    "clue": "아르헨티나의 수도는?",
+    "answer": "부에노스아이레스",
+    "hint": "탱고",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "세계 수도",
+    "clue": "페루의 수도는?",
+    "answer": "리마",
+    "hint": "태평양 연안",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "역사",
+    "clue": "한글을 창제한 왕은?",
+    "answer": "세종대왕",
+    "hint": "조선 제4대 왕",
+    "aliases": [
+      "세종"
+    ]
+  },
+  {
+    "type": "general",
+    "category": "역사",
+    "clue": "조선을 건국한 인물은?",
+    "answer": "이성계",
+    "hint": "위화도 회군",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "역사",
+    "clue": "고려를 건국한 인물은?",
+    "answer": "왕건",
+    "hint": "송악 출신",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "역사",
+    "clue": "고구려를 건국한 인물은?",
+    "answer": "주몽",
+    "hint": "동명성왕",
+    "aliases": [
+      "동명성왕"
+    ]
+  },
+  {
+    "type": "general",
+    "category": "역사",
+    "clue": "백제를 건국한 인물은?",
+    "answer": "온조",
+    "hint": "한강 유역",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "역사",
+    "clue": "신라를 건국한 인물은?",
+    "answer": "박혁거세",
+    "hint": "알에서 태어났다는 설화",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "역사",
+    "clue": "발해를 건국한 인물은?",
+    "answer": "대조영",
+    "hint": "고구려 유민",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "역사",
+    "clue": "훈민정음 반포 연도는?",
+    "answer": "1446",
+    "hint": "15세기",
+    "aliases": [
+      "1446년"
+    ]
+  },
+  {
+    "type": "general",
+    "category": "역사",
+    "clue": "임진왜란 발발 연도는?",
+    "answer": "1592",
+    "hint": "선조 재위",
+    "aliases": [
+      "1592년"
+    ]
+  },
+  {
+    "type": "general",
+    "category": "역사",
+    "clue": "병자호란 발발 연도는?",
+    "answer": "1636",
+    "hint": "인조 재위",
+    "aliases": [
+      "1636년"
+    ]
+  },
+  {
+    "type": "general",
+    "category": "역사",
+    "clue": "대한민국 광복 연도는?",
+    "answer": "1945",
+    "hint": "제2차 세계대전 종전",
+    "aliases": [
+      "1945년"
+    ]
+  },
+  {
+    "type": "general",
+    "category": "역사",
+    "clue": "3·1 운동이 일어난 연도는?",
+    "answer": "1919",
+    "hint": "일제강점기",
+    "aliases": [
+      "1919년"
+    ]
+  },
+  {
+    "type": "general",
+    "category": "역사",
+    "clue": "고려의 수도였던 도시는?",
+    "answer": "개경",
+    "hint": "현재의 개성",
+    "aliases": [
+      "개성"
+    ]
+  },
+  {
+    "type": "general",
+    "category": "역사",
+    "clue": "조선의 수도였던 도시의 당시 명칭은?",
+    "answer": "한양",
+    "hint": "한강 북쪽",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "역사",
+    "clue": "거북선으로 유명한 조선 장군은?",
+    "answer": "이순신",
+    "hint": "충무공",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "역사",
+    "clue": "살수대첩의 고구려 장군은?",
+    "answer": "을지문덕",
+    "hint": "수나라와의 전쟁",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "역사",
+    "clue": "귀주대첩의 고려 장군은?",
+    "answer": "강감찬",
+    "hint": "거란과의 전쟁",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "역사",
+    "clue": "황산벌 전투의 백제 장군은?",
+    "answer": "계백",
+    "hint": "결사대",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "역사",
+    "clue": "고려 말 위화도 회군이 일어난 해는?",
+    "answer": "1388",
+    "hint": "14세기",
+    "aliases": [
+      "1388년"
+    ]
+  },
+  {
+    "type": "general",
+    "category": "역사",
+    "clue": "조선 최초의 왕비는?",
+    "answer": "신의왕후",
+    "hint": "태조의 첫 부인",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "역사",
+    "clue": "조선 제22대 왕은?",
+    "answer": "정조",
+    "hint": "규장각",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "역사",
+    "clue": "수원 화성을 건설한 왕은?",
+    "answer": "정조",
+    "hint": "사도세자의 아들",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "역사",
+    "clue": "경국대전을 완성해 반포한 왕은?",
+    "answer": "성종",
+    "hint": "조선 제9대 왕",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "역사",
+    "clue": "대동여지도를 제작한 인물은?",
+    "answer": "김정호",
+    "hint": "조선 후기 지리학자",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "역사",
+    "clue": "목민심서를 저술한 인물은?",
+    "answer": "정약용",
+    "hint": "다산",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "역사",
+    "clue": "동의보감을 편찬한 인물은?",
+    "answer": "허준",
+    "hint": "선조 시대 의관",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "역사",
+    "clue": "삼국사기를 편찬한 인물은?",
+    "answer": "김부식",
+    "hint": "고려 문신",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "역사",
+    "clue": "삼국유사를 저술한 승려는?",
+    "answer": "일연",
+    "hint": "고려 후기",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "역사",
+    "clue": "직지심체요절이 인쇄된 도시는?",
+    "answer": "청주",
+    "hint": "흥덕사",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "역사",
+    "clue": "독립신문 창간을 주도한 인물은?",
+    "answer": "서재필",
+    "hint": "갑신정변 참여",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "역사",
+    "clue": "하얼빈에서 이토 히로부미를 저격한 독립운동가는?",
+    "answer": "안중근",
+    "hint": "동양평화론",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "역사",
+    "clue": "유관순 열사가 참여한 대표 만세운동은?",
+    "answer": "아우내 장터 만세운동",
+    "hint": "천안 병천",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "역사",
+    "clue": "대한민국 임시정부가 처음 수립된 도시는?",
+    "answer": "상하이",
+    "hint": "중국의 항구 도시",
+    "aliases": [
+      "상해"
+    ]
+  },
+  {
+    "type": "general",
+    "category": "역사",
+    "clue": "광개토대왕의 아들로 평양 천도를 단행한 왕은?",
+    "answer": "장수왕",
+    "hint": "고구려 제20대 왕",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "역사",
+    "clue": "신라 최초의 여왕은?",
+    "answer": "선덕여왕",
+    "hint": "첨성대",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "역사",
+    "clue": "백제의 마지막 왕은?",
+    "answer": "의자왕",
+    "hint": "사비 시대",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "역사",
+    "clue": "고려의 마지막 왕은?",
+    "answer": "공양왕",
+    "hint": "조선 건국 직전",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "역사",
+    "clue": "조선 제10대 왕으로 폐위된 인물은?",
+    "answer": "연산군",
+    "hint": "중종반정",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "역사",
+    "clue": "갑오개혁이 시작된 연도는?",
+    "answer": "1894",
+    "hint": "동학농민운동이 일어난 해",
+    "aliases": [
+      "1894년"
+    ]
+  },
+  {
+    "type": "general",
+    "category": "역사",
+    "clue": "대한제국을 선포한 황제는?",
+    "answer": "고종",
+    "hint": "조선 제26대 왕",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "역사",
+    "clue": "프랑스 혁명이 시작된 연도는?",
+    "answer": "1789",
+    "hint": "18세기 말",
+    "aliases": [
+      "1789년"
+    ]
+  },
+  {
+    "type": "general",
+    "category": "역사",
+    "clue": "미국 독립선언 연도는?",
+    "answer": "1776",
+    "hint": "7월 4일",
+    "aliases": [
+      "1776년"
+    ]
+  },
+  {
+    "type": "general",
+    "category": "역사",
+    "clue": "제1차 세계대전 발발 연도는?",
+    "answer": "1914",
+    "hint": "20세기 초",
+    "aliases": [
+      "1914년"
+    ]
+  },
+  {
+    "type": "general",
+    "category": "역사",
+    "clue": "제2차 세계대전 종전 연도는?",
+    "answer": "1945",
+    "hint": "유엔 창설의 해",
+    "aliases": [
+      "1945년"
+    ]
+  },
+  {
+    "type": "general",
+    "category": "역사",
+    "clue": "고대 이집트의 문자 체계 중 그림 형태의 문자는?",
+    "answer": "상형문자",
+    "hint": "신전 벽면",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "역사",
+    "clue": "르네상스의 발상지로 꼽히는 나라는?",
+    "answer": "이탈리아",
+    "hint": "피렌체",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "역사",
+    "clue": "종교개혁의 95개조 반박문을 발표한 인물은?",
+    "answer": "마르틴 루터",
+    "hint": "독일 신학자",
+    "aliases": [
+      "마틴 루터"
+    ]
+  },
+  {
+    "type": "general",
+    "category": "역사",
+    "clue": "최초로 달에 발을 디딘 사람은?",
+    "answer": "닐 암스트롱",
+    "hint": "아폴로 11호",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "역사",
+    "clue": "베를린 장벽이 붕괴한 연도는?",
+    "answer": "1989",
+    "hint": "냉전 말기",
+    "aliases": [
+      "1989년"
+    ]
+  },
+  {
+    "type": "general",
+    "category": "역사",
+    "clue": "산업혁명이 처음 시작된 나라는?",
+    "answer": "영국",
+    "hint": "증기기관과 방직업",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "경제",
+    "clue": "물가가 지속적으로 상승하는 현상은?",
+    "answer": "인플레이션",
+    "hint": "화폐 구매력 하락",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "경제",
+    "clue": "물가가 지속적으로 하락하는 현상은?",
+    "answer": "디플레이션",
+    "hint": "수요 위축과 관련",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "경제",
+    "clue": "국내총생산의 영문 약자는?",
+    "answer": "GDP",
+    "hint": "국내 생산 가치",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "경제",
+    "clue": "기업의 매출에서 비용을 뺀 금액은?",
+    "answer": "이익",
+    "hint": "경영 성과",
+    "aliases": [
+      "수익"
+    ]
+  },
+  {
+    "type": "general",
+    "category": "경제",
+    "clue": "돈을 빌린 대가로 지급하는 금액은?",
+    "answer": "이자",
+    "hint": "원금과 별도",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "경제",
+    "clue": "주식 보유자에게 이익을 나눠주는 것은?",
+    "answer": "배당",
+    "hint": "주주에게 지급",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "경제",
+    "clue": "두 나라 화폐의 교환 비율은?",
+    "answer": "환율",
+    "hint": "외환시장",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "경제",
+    "clue": "국가가 수입품에 부과하는 세금은?",
+    "answer": "관세",
+    "hint": "무역 관련 세금",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "경제",
+    "clue": "소비에 부과되는 대표적인 간접세의 명칭은?",
+    "answer": "부가가치세",
+    "hint": "상품 가격에 포함",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "경제",
+    "clue": "한국의 중앙은행은?",
+    "answer": "한국은행",
+    "hint": "통화정책 담당",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "경제",
+    "clue": "미국 중앙은행 제도의 영문 약자는?",
+    "answer": "Fed",
+    "hint": "연방준비제도",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "경제",
+    "clue": "국제통화기금의 영문 약자는?",
+    "answer": "IMF",
+    "hint": "국제 금융 안정",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "경제",
+    "clue": "세계무역기구의 영문 약자는?",
+    "answer": "WTO",
+    "hint": "국제 무역 규범",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "경제",
+    "clue": "경제협력개발기구의 영문 약자는?",
+    "answer": "OECD",
+    "hint": "국제 경제 협력",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "경제",
+    "clue": "기업이 처음 주식을 공개 모집하는 절차의 영문 약자는?",
+    "answer": "IPO",
+    "hint": "증시 상장과 관련",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "경제",
+    "clue": "원금과 이자에 다시 이자가 붙는 방식은?",
+    "answer": "복리",
+    "hint": "눈덩이 효과",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "경제",
+    "clue": "원금에만 이자가 붙는 방식은?",
+    "answer": "단리",
+    "hint": "이자 재투자 없음",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "경제",
+    "clue": "수입보다 지출이 많은 상태는?",
+    "answer": "적자",
+    "hint": "회계상 손실",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "경제",
+    "clue": "수입이 지출보다 많은 상태는?",
+    "answer": "흑자",
+    "hint": "회계상 잉여",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "경제",
+    "clue": "한 가지 선택으로 포기한 최선의 대안 가치는?",
+    "answer": "기회비용",
+    "hint": "경제적 선택",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "경제",
+    "clue": "이미 지출해 회수할 수 없는 비용은?",
+    "answer": "매몰비용",
+    "hint": "과거의 지출",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "경제",
+    "clue": "가격 상승 시 일반적으로 수요량이 감소하는 법칙은?",
+    "answer": "수요의 법칙",
+    "hint": "가격과 구매량의 관계",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "경제",
+    "clue": "시장에 판매자가 한 곳뿐인 구조는?",
+    "answer": "독점",
+    "hint": "경쟁자가 없음",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "경제",
+    "clue": "소수 기업이 시장을 지배하는 구조는?",
+    "answer": "과점",
+    "hint": "경쟁자가 제한적",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "경제",
+    "clue": "기업이 다른 기업을 인수하거나 합병하는 것을 뜻하는 약자는?",
+    "answer": "M&A",
+    "hint": "기업 결합",
+    "aliases": [
+      "인수합병"
+    ]
+  },
+  {
+    "type": "general",
+    "category": "경제",
+    "clue": "상장지수펀드의 영문 약자는?",
+    "answer": "ETF",
+    "hint": "거래소에서 매매",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "경제",
+    "clue": "한국 유가증권시장의 대표 주가지수는?",
+    "answer": "코스피",
+    "hint": "국내 대형주 시장",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "경제",
+    "clue": "채권의 발행자가 원금을 갚기로 약속한 날짜는?",
+    "answer": "만기일",
+    "hint": "상환 시점",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "경제",
+    "clue": "경제활동인구 중 실업자가 차지하는 비율은?",
+    "answer": "실업률",
+    "hint": "고용 지표",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "경제",
+    "clue": "정부의 수입과 지출을 계획한 것은?",
+    "answer": "예산",
+    "hint": "재정 계획",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "연예",
+    "clue": "방탄소년단의 영문 그룹 약칭은?",
+    "answer": "BTS",
+    "hint": "일곱 멤버",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "연예",
+    "clue": "블랙핑크의 소속 멤버 수는?",
+    "answer": "4",
+    "hint": "짝수",
+    "aliases": [
+      "네 명",
+      "4명",
+      "4개"
+    ]
+  },
+  {
+    "type": "general",
+    "category": "연예",
+    "clue": "소녀시대의 데뷔곡은?",
+    "answer": "다시 만난 세계",
+    "hint": "2007년 발표",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "연예",
+    "clue": "아이유의 본명은?",
+    "answer": "이지은",
+    "hint": "세 글자",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "연예",
+    "clue": "지드래곤의 본명은?",
+    "answer": "권지용",
+    "hint": "빅뱅 멤버",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "연예",
+    "clue": "태양의 본명은?",
+    "answer": "동영배",
+    "hint": "빅뱅 멤버",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "연예",
+    "clue": "가수 싸이의 본명은?",
+    "answer": "박재상",
+    "hint": "강남스타일",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "연예",
+    "clue": "트와이스의 데뷔곡은?",
+    "answer": "OOH-AHH하게",
+    "hint": "2015년 발표",
+    "aliases": [
+      "우아하게"
+    ]
+  },
+  {
+    "type": "general",
+    "category": "연예",
+    "clue": "레드벨벳의 데뷔곡은?",
+    "answer": "행복",
+    "hint": "2014년 발표",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "연예",
+    "clue": "세븐틴의 멤버 수는?",
+    "answer": "13",
+    "hint": "열 명 이상",
+    "aliases": [
+      "13명"
+    ]
+  },
+  {
+    "type": "general",
+    "category": "연예",
+    "clue": "악뮤는 어떤 관계의 두 멤버로 구성됐나?",
+    "answer": "남매",
+    "hint": "가족 관계",
+    "aliases": [
+      "친남매"
+    ]
+  },
+  {
+    "type": "general",
+    "category": "연예",
+    "clue": "영화 기생충의 감독은?",
+    "answer": "봉준호",
+    "hint": "괴물 연출",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "연예",
+    "clue": "영화 올드보이의 감독은?",
+    "answer": "박찬욱",
+    "hint": "복수 삼부작",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "연예",
+    "clue": "영화 극한직업의 감독은?",
+    "answer": "이병헌",
+    "hint": "스물 연출",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "연예",
+    "clue": "영화 부산행의 감독은?",
+    "answer": "연상호",
+    "hint": "애니메이션 연출 경력",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "연예",
+    "clue": "영화 국제시장의 감독은?",
+    "answer": "윤제균",
+    "hint": "해운대 연출",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "연예",
+    "clue": "영화 명량의 감독은?",
+    "answer": "김한민",
+    "hint": "한산 연출",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "연예",
+    "clue": "영화 신과함께의 감독은?",
+    "answer": "김용화",
+    "hint": "국가대표 연출",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "연예",
+    "clue": "영화 왕의 남자의 감독은?",
+    "answer": "이준익",
+    "hint": "동주 연출",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "연예",
+    "clue": "영화 건축학개론의 감독은?",
+    "answer": "이용주",
+    "hint": "첫사랑 소재",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "연예",
+    "clue": "무한도전이 방송된 지상파 방송사는?",
+    "answer": "MBC",
+    "hint": "문화방송",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "연예",
+    "clue": "런닝맨이 방송되는 지상파 방송사는?",
+    "answer": "SBS",
+    "hint": "서울방송",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "연예",
+    "clue": "1박 2일이 방송되는 지상파 방송사는?",
+    "answer": "KBS",
+    "hint": "한국방송공사",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "연예",
+    "clue": "유재석과 조세호가 진행하는 토크 예능의 제목은?",
+    "answer": "유 퀴즈 온 더 블럭",
+    "hint": "길거리 인터뷰로 시작",
+    "aliases": [
+      "유퀴즈"
+    ]
+  },
+  {
+    "type": "general",
+    "category": "연예",
+    "clue": "나영석 PD가 연출한 해외 배낭여행 예능으로 이순재 등이 출연한 프로그램은?",
+    "answer": "꽃보다 할배",
+    "hint": "원로 배우들의 여행",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "연예",
+    "clue": "가수 이효리가 데뷔한 그룹은?",
+    "answer": "핑클",
+    "hint": "1990년대 걸그룹",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "연예",
+    "clue": "가수 비의 본명은?",
+    "answer": "정지훈",
+    "hint": "배우 활동도 함",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "연예",
+    "clue": "가수 보아의 본명은?",
+    "answer": "권보아",
+    "hint": "세 글자",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "연예",
+    "clue": "가수 장기하가 활동한 밴드의 이름은?",
+    "answer": "장기하와 얼굴들",
+    "hint": "싸구려 커피",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "연예",
+    "clue": "가수 성시경의 데뷔곡은?",
+    "answer": "내게 오는 길",
+    "hint": "2000년 발표",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "과학",
+    "clue": "태양계에서 가장 큰 행성은?",
+    "answer": "목성",
+    "hint": "가스 행성",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "과학",
+    "clue": "물의 화학식은?",
+    "answer": "H2O",
+    "hint": "수소와 산소",
+    "aliases": [
+      "H₂O"
+    ]
+  },
+  {
+    "type": "general",
+    "category": "과학",
+    "clue": "금의 원소 기호는?",
+    "answer": "Au",
+    "hint": "라틴어에서 유래",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "과학",
+    "clue": "지구의 자연 위성은?",
+    "answer": "달",
+    "hint": "밤하늘의 천체",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "과학",
+    "clue": "지구 대기에 가장 많은 기체는?",
     "answer": "질소",
     "hint": "원소 기호 N",
     "aliases": []
   },
   {
     "type": "general",
-    "category": "상식",
-    "clue": "세계에서 가장 높은 산",
-    "answer": "에베레스트",
-    "hint": "히말라야에 위치",
+    "category": "과학",
+    "clue": "광합성에서 식물이 흡수하는 기체는?",
+    "answer": "이산화탄소",
+    "hint": "탄소와 산소",
     "aliases": []
   },
   {
     "type": "general",
-    "category": "상식",
-    "clue": "빛의 삼원색 중 빨강과 파랑 외 하나",
+    "category": "과학",
+    "clue": "혈액을 순환시키는 기관은?",
+    "answer": "심장",
+    "hint": "박동하는 기관",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "과학",
+    "clue": "빛의 삼원색 중 빨강과 파랑 외 하나는?",
     "answer": "초록",
     "hint": "풀잎의 색",
+    "aliases": [
+      "녹색",
+      "초록색"
+    ]
+  },
+  {
+    "type": "general",
+    "category": "과학",
+    "clue": "산소의 원소 기호는?",
+    "answer": "O",
+    "hint": "알파벳 한 글자",
     "aliases": []
   },
   {
     "type": "general",
-    "category": "상식",
-    "clue": "1킬로미터는 몇 미터?",
+    "category": "과학",
+    "clue": "철의 원소 기호는?",
+    "answer": "Fe",
+    "hint": "라틴어 ferrum",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "과학",
+    "clue": "은의 원소 기호는?",
+    "answer": "Ag",
+    "hint": "라틴어 argentum",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "과학",
+    "clue": "태양에 가장 가까운 행성은?",
+    "answer": "수성",
+    "hint": "공전 주기가 가장 짧음",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "과학",
+    "clue": "태양계에서 가장 큰 고리가 눈에 띄는 행성은?",
+    "answer": "토성",
+    "hint": "가스 행성",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "과학",
+    "clue": "붉은 행성으로 불리는 행성은?",
+    "answer": "화성",
+    "hint": "산화철",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "과학",
+    "clue": "지구가 태양을 한 바퀴 도는 운동은?",
+    "answer": "공전",
+    "hint": "계절 변화와 관련",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "과학",
+    "clue": "지구가 자체 축을 중심으로 도는 운동은?",
+    "answer": "자전",
+    "hint": "낮과 밤",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "과학",
+    "clue": "소리의 높낮이를 결정하는 물리량은?",
+    "answer": "진동수",
+    "hint": "헤르츠",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "과학",
+    "clue": "전류의 SI 단위는?",
+    "answer": "암페어",
+    "hint": "기호 A",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "과학",
+    "clue": "전압의 SI 단위는?",
+    "answer": "볼트",
+    "hint": "기호 V",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "과학",
+    "clue": "힘의 SI 단위는?",
+    "answer": "뉴턴",
+    "hint": "기호 N",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "과학",
+    "clue": "에너지의 SI 단위는?",
+    "answer": "줄",
+    "hint": "기호 J",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "과학",
+    "clue": "물체가 액체에서 기체로 변하는 현상은?",
+    "answer": "기화",
+    "hint": "열 흡수",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "과학",
+    "clue": "기체가 액체로 변하는 현상은?",
+    "answer": "액화",
+    "hint": "열 방출",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "과학",
+    "clue": "고체가 액체로 변하는 현상은?",
+    "answer": "융해",
+    "hint": "얼음이 녹는 과정",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "과학",
+    "clue": "유전 정보를 저장하는 대표 물질의 영문 약자는?",
+    "answer": "DNA",
+    "hint": "이중나선",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "과학",
+    "clue": "세포에서 에너지 생산을 담당하는 대표 소기관은?",
+    "answer": "미토콘드리아",
+    "hint": "ATP 생성",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "과학",
+    "clue": "사람의 정상 체세포 염색체 수는?",
+    "answer": "46",
+    "hint": "23쌍",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "과학",
+    "clue": "빛이 다른 매질로 들어가며 방향이 바뀌는 현상은?",
+    "answer": "굴절",
+    "hint": "물속의 빨대",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "과학",
+    "clue": "지진의 규모를 나타내는 전통적인 척도의 이름은?",
+    "answer": "리히터 규모",
+    "hint": "미국 지진학자",
+    "aliases": [
+      "리히터"
+    ]
+  },
+  {
+    "type": "general",
+    "category": "과학",
+    "clue": "식물의 녹색 색소는?",
+    "answer": "엽록소",
+    "hint": "광합성 관련",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "기초상식",
+    "clue": "삼각형의 내각의 합은 몇 도인가?",
+    "answer": "180",
+    "hint": "직각 두 개",
+    "aliases": [
+      "180도"
+    ]
+  },
+  {
+    "type": "general",
+    "category": "기초상식",
+    "clue": "올림픽 오륜기의 고리는 몇 개인가?",
+    "answer": "5",
+    "hint": "한 손의 손가락 수",
+    "aliases": [
+      "다섯",
+      "5개"
+    ]
+  },
+  {
+    "type": "general",
+    "category": "기초상식",
+    "clue": "1킬로미터는 몇 미터인가?",
     "answer": "1000",
     "hint": "10의 세제곱",
     "aliases": [
       "1000미터",
       "천"
+    ]
+  },
+  {
+    "type": "general",
+    "category": "기초상식",
+    "clue": "세계에서 가장 넓은 대양은?",
+    "answer": "태평양",
+    "hint": "아시아와 아메리카 사이",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "기초상식",
+    "clue": "세계에서 해발고도가 가장 높은 산은?",
+    "answer": "에베레스트",
+    "hint": "히말라야",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "기초상식",
+    "clue": "모나리자를 그린 화가는?",
+    "answer": "레오나르도 다빈치",
+    "hint": "르네상스",
+    "aliases": [
+      "다빈치"
+    ]
+  },
+  {
+    "type": "general",
+    "category": "기초상식",
+    "clue": "피라미드와 스핑크스로 유명한 아프리카 국가는?",
+    "answer": "이집트",
+    "hint": "나일강",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "기초상식",
+    "clue": "윤년의 2월은 며칠인가?",
+    "answer": "29",
+    "hint": "평년보다 하루 더",
+    "aliases": [
+      "29일"
+    ]
+  },
+  {
+    "type": "general",
+    "category": "기초상식",
+    "clue": "1시간은 몇 초인가?",
+    "answer": "3600",
+    "hint": "60 곱하기 60",
+    "aliases": [
+      "3600년"
+    ]
+  },
+  {
+    "type": "general",
+    "category": "기초상식",
+    "clue": "1다스는 몇 개인가?",
+    "answer": "12",
+    "hint": "열 개보다 두 개 많음",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "기초상식",
+    "clue": "정사각형의 대각선은 몇 개인가?",
+    "answer": "2",
+    "hint": "서로 교차",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "기초상식",
+    "clue": "육각형의 변은 몇 개인가?",
+    "answer": "6",
+    "hint": "벌집 모양",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "기초상식",
+    "clue": "로마 숫자 X가 뜻하는 수는?",
+    "answer": "10",
+    "hint": "두 자리 수",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "기초상식",
+    "clue": "대한민국의 국화는?",
+    "answer": "무궁화",
+    "hint": "여름에 피는 꽃",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "기초상식",
+    "clue": "대한민국의 국기는?",
+    "answer": "태극기",
+    "hint": "건곤감리",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "기초상식",
+    "clue": "대한민국의 법정 통화 단위는?",
+    "answer": "원",
+    "hint": "기호 ₩",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "기초상식",
+    "clue": "피아노의 표준 건반 수는?",
+    "answer": "88",
+    "hint": "흰 건반과 검은 건반",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "기초상식",
+    "clue": "바이올린의 일반적인 현 개수는?",
+    "answer": "4",
+    "hint": "짝수",
+    "aliases": [
+      "네 명",
+      "4명",
+      "4개"
+    ]
+  },
+  {
+    "type": "general",
+    "category": "기초상식",
+    "clue": "축구 정규 경기 시간은 추가시간 제외 몇 분인가?",
+    "answer": "90",
+    "hint": "전후반 각 45분",
+    "aliases": [
+      "90분"
+    ]
+  },
+  {
+    "type": "general",
+    "category": "기초상식",
+    "clue": "야구 정규 경기의 기본 이닝 수는?",
+    "answer": "9",
+    "hint": "한 자리 홀수",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "기초상식",
+    "clue": "배드민턴에서 사용하는 공의 이름은?",
+    "answer": "셔틀콕",
+    "hint": "깃털 형태",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "기초상식",
+    "clue": "체스에서 왕을 뜻하는 기물은?",
+    "answer": "킹",
+    "hint": "가장 보호해야 하는 기물",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "기초상식",
+    "clue": "바둑의 표준 바둑판은 가로 몇 줄인가?",
+    "answer": "19",
+    "hint": "20보다 하나 적음",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "기초상식",
+    "clue": "한글의 기본 자음 개수는?",
+    "answer": "14",
+    "hint": "열 개 이상",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "기초상식",
+    "clue": "한글의 기본 모음 개수는?",
+    "answer": "10",
+    "hint": "두 손의 손가락 수",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "기초상식",
+    "clue": "영어 알파벳의 글자 수는?",
+    "answer": "26",
+    "hint": "20개 이상",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "기초상식",
+    "clue": "무지개의 전통적인 일곱 색 중 첫 번째 색은?",
+    "answer": "빨강",
+    "hint": "사과의 대표 색",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "기초상식",
+    "clue": "커피에 들어 있는 대표 각성 성분은?",
+    "answer": "카페인",
+    "hint": "차에도 포함",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "기초상식",
+    "clue": "초밥의 발상지로 널리 알려진 현대식 니기리즈시의 나라는?",
+    "answer": "일본",
+    "hint": "동아시아 섬나라",
+    "aliases": []
+  },
+  {
+    "type": "general",
+    "category": "기초상식",
+    "clue": "크리스마스는 12월 며칠인가?",
+    "answer": "25",
+    "hint": "연말의 기념일",
+    "aliases": [
+      "25일"
     ]
   }
 ]
