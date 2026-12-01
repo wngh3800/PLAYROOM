@@ -75,8 +75,8 @@ function startQuestion(room) {
   room.countdownEndsAt = null;
   room.current = {category:q.category,clue:initials(q.answer),hint:q.hint,answer:q.answer,aliases:q.aliases||[],hintShown:false,answerShown:false,winner:null,startedAt:Date.now()};
   room.players.forEach(p => { p.answered = false; p.ready = false; });
-  room.hintTimer = setTimeout(() => { if(room.current && room.phase === "playing" && !room.current.answerShown) { room.current.hintShown = true; emitRoom(room); } }, 60000);
-  room.answerTimer = setTimeout(() => { if(room.current && room.phase === "playing" && !room.current.answerShown) { room.current.answerShown = true; emitRoom(room); } }, 120000);
+  room.hintTimer = setTimeout(() => { if(room.current && room.phase === "playing" && !room.current.answerShown) { room.current.hintShown = true; emitRoom(room); } }, 30000);
+  room.answerTimer = setTimeout(() => { if(room.current && room.phase === "playing" && !room.current.answerShown) { room.current.answerShown = true; emitRoom(room); } }, 60000);
   emitRoom(room);
 }
 function makeCode() {
