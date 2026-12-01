@@ -116,6 +116,11 @@ io.on("connection", socket => {
     const r=rooms.get(String(code||"").toUpperCase()), p=r?.players.get(socket.id);
     if(!r || r.phase!=="ready" || !p) return cb?.({ok:false});
     p.ready = ready === false ? false : true;
+    if(r.players.size && [...r.players.values()].every(p=>p.ready)) {
+      r.phase="countdown";
+      r.countdownEndsAt=Date.now()+3000;
+      r.countdownTimer=setTimeout(()=>{if(r.phase==="countdown") startQuestion(r);},3000);
+    }
     emitRoom(r); cb?.({ok:true,ready:p.ready});
   });
   socket.on("countdown:start", ({code}, cb) => {
