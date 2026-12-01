@@ -104,10 +104,10 @@ io.on("connection", socket => {
     if (!name) return cb?.({ok:false,error:"닉네임을 입력해 줘."});
     const target = [5,6,7,8].includes(Number(targetScore)) ? Number(targetScore) : 5;
     const code = makeCode();
-    const selectedMode = ["initial","general","person","mix"].includes(mode)?mode:"initial";
+    const selectedMode = ["initial","general","mix"].includes(mode)?mode:"initial";
     const initialBank=QUESTION_BANK.filter(q=>[...q.answer].filter(c=>/[가-힣]/.test(c)).length>=3);
     if(selectedMode==="person"&&!PERSON_BANK.length) return cb?.({ok:false,error:"검수된 인물 사진이 아직 없습니다."});
-    const questionBank=selectedMode==="person"?PERSON_BANK:selectedMode==="general"?GENERAL_BANK:selectedMode==="mix"?[...initialBank,...GENERAL_BANK,...PERSON_BANK]:initialBank;
+    const questionBank=selectedMode==="general"?GENERAL_BANK:selectedMode==="mix"?[...initialBank,...GENERAL_BANK]:initialBank;
     const room = {questionBank,mode:selectedMode,code,hostId:socket.id,phase:"lobby",wager:String(wager||"").trim(),targetScore:target,questionNumber:0,players:new Map(),questionPool:shuffle(QUESTION_BANK.filter(q=>[...q.answer.replace(/\s/g,"")].filter(c=>/[가-힣]/.test(c)).length>=3)),pendingQuestion:null,current:null,lastResult:null,hintTimer:null,answerTimer:null,countdownTimer:null,countdownEndsAt:null};
     room.players.set(socket.id,{id:socket.id,nickname:name,rank:String(rank||"사원"),score:0,answered:false,ready:false});
     rooms.set(code,room); socket.join(code); cb?.({ok:true,code,room:publicRoom(room)});
