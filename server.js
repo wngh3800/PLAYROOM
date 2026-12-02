@@ -145,7 +145,7 @@ io.on("connection", socket => {
   });
   socket.on("team:select",({code,team},cb)=>{const r=rooms.get(String(code||"").toUpperCase()),p=r?.players.get(socket.id);if(!p||r.phase!=="lobby"||r.competition!=="team"||!r.teams.some(t=>t.id===team))return cb?.({ok:false});p.team=team;emitRoom(r);cb?.({ok:true});});
   socket.on("room:resume",({code,token},cb)=>{const r=rooms.get(String(code||"").toUpperCase());const p=r&&[...r.players.values()].find(p=>p.resumeToken===token&&typeof token==="string");if(!p)return cb?.({ok:false});const old=p.id;if(old!==socket.id&&io.sockets.sockets.has(old))return cb?.({ok:false});clearTimeout(p.disconnectTimer);p.disconnectTimer=null;r.players.delete(old);p.id=socket.id;r.players.set(socket.id,p);if(r.hostId===old)r.hostId=socket.id;socket.join(r.code);emitRoom(r);cb?.({ok:true,room:publicRoom(r)});});
-  socket.on("room:sync", ({code}, cb) => { const r=rooms.get(String(code||"").toUpperCase()); if(r && r.players.has(socket.id)) {clearTimeout(r.players.get(socket.id).disconnectTimer);r.players.get(socket.id).disconnectTimer=null;socket.join(r.code);cb?.({ok:true,room:publicRoom(r)});}; else cb?.({ok:false}); });
+  socket.on("room:sync", ({code}, cb) => { const r=rooms.get(String(code||"").toUpperCase()); if(r && r.players.has(socket.id)) {clearTimeout(r.players.get(socket.id).disconnectTimer);r.players.get(socket.id).disconnectTimer=null;socket.join(r.code);cb?.({ok:true,room:publicRoom(r)});} else cb?.({ok:false}); });
   socket.on("game:start", ({code}, cb) => {
     const r=rooms.get(String(code||"").toUpperCase());
     if(!r || r.hostId!==socket.id || r.phase!=="lobby") return cb?.({ok:false,message:"방장만 게임을 시작할 수 있어."});
