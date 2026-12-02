@@ -32,7 +32,7 @@ function publicRoom(room) {
     countdownEndsAt: room.countdownEndsAt, pendingCategory: room.pendingQuestion?.category, pendingType:room.pendingQuestion?.type||"initial",
     players: [...room.players.values()].map(p => ({id:p.id,nickname:p.nickname,rank:p.rank,score:p.score,team:p.team,answered:p.answered,ready:p.ready})),
     current: room.current ? {category:room.current.category, type:room.current.type, imageUrl:room.current.imageUrl, clue:room.current.clue, hint:room.current.hintShown?room.current.hint:null, hintShown:room.current.hintShown, answerShown:room.current.answerShown, answer:room.current.answerShown ? room.current.answer : null, winner:room.current.winner, winnerRank:room.current.winnerRank, winnerTeam:room.current.winnerTeam, startedAt:room.current.startedAt} : null,
-    reviewMessages:room.phase==='finished'?(room.reviewMessages||[]):[], lastResult: room.lastResult || null
+    responseLog:room.responseLog||[], reviewMessages:room.phase==='finished'?(room.reviewMessages||[]):[], lastResult: room.lastResult || null
   };
 }
 const rooms = new Map();
@@ -103,6 +103,7 @@ function startQuestion(room) {
   room.answerTimer = setTimeout(() => { if(room.current && room.phase === "playing" && !room.current.answerShown) { room.current.answerShown = true; emitRoom(room); room.resultTimer=setTimeout(()=>prepareRound(room),2000); } }, 60000);
   emitRoom(room);
 }
+function recordResponse(r,p,answer,correct){r.responseLog ||= [];r.responseLog.push({questionNumber:r.questionNumber,nickname:p.nickname,rank:p.rank,team:r.teams.find(t=>t.id===p.team)?.name,answer,correct,elapsed:Math.floor((Date.now()-r.current.startedAt)/1000)});if(r.responseLog.length>2000)r.responseLog.shift();}
 function makeCode() {
   let code;
   do { code = Math.random().toString(36).slice(2,6).toUpperCase(); } while (rooms.has(code));
@@ -176,10 +177,11 @@ io.on("connection", socket => {
     if(accepted.includes(normalize(submitted)) && normalize(submitted)) {
       p.score++; const team=r.teams.find(t=>t.id===p.team);if(team)team.score++;r.current.winnerTeam=team?.name; p.answered=true; r.current.winner=p.nickname; r.current.winnerRank=p.rank;
       stopTimers(r); r.current.answerShown=true;
+      recordResponse(r,p,submitted,true);
       io.to(r.code).emit("answer:correct",{nickname:p.nickname});
       emitRoom(r); r.resultTimer=setTimeout(()=>{if((team?team.score:p.score)>=r.targetScore) finishGame(r); else prepareRound(r);},2000);
       cb?.({ok:true,correct:true});
-    } else { io.to(r.code).emit("answer:wrong",{nickname:p.nickname,rank:p.rank,team:r.teams.find(t=>t.id===p.team)?.name,answer:submitted,questionNumber:r.questionNumber}); cb?.({ok:true,correct:false,message:"오답! 다시 도전해 봐."}); }
+    } else { recordResponse(r,p,submitted,false);emitRoom(r);io.to(r.code).emit("answer:wrong",{nickname:p.nickname,rank:p.rank,team:r.teams.find(t=>t.id===p.team)?.name,answer:submitted,questionNumber:r.questionNumber}); cb?.({ok:true,correct:false,message:"오답! 다시 도전해 봐."}); }
   });
   socket.on("game:next", ({code}, cb) => {
     const r=rooms.get(String(code||"").toUpperCase());
