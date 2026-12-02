@@ -32,7 +32,7 @@ function publicRoom(room) {
     countdownEndsAt: room.countdownEndsAt, pendingCategory: room.pendingQuestion?.category, pendingType:room.pendingQuestion?.type||"initial",
     players: [...room.players.values()].map(p => ({id:p.id,nickname:p.nickname,rank:p.rank,score:p.score,team:p.team,answered:p.answered,ready:p.ready})),
     current: room.current ? {category:room.current.category, type:room.current.type, imageUrl:room.current.imageUrl, clue:room.current.clue, hint:room.current.hintShown?room.current.hint:null, hintShown:room.current.hintShown, answerShown:room.current.answerShown, answer:room.current.answerShown ? room.current.answer : null, winner:room.current.winner, winnerRank:room.current.winnerRank, winnerTeam:room.current.winnerTeam, startedAt:room.current.startedAt} : null,
-    lastResult: room.lastResult || null
+    reviewMessages:room.phase==='finished'?(room.reviewMessages||[]):[], lastResult: room.lastResult || null
   };
 }
 const rooms = new Map();
@@ -151,8 +151,8 @@ io.on("connection", socket => {
     p.ready = ready === false ? false : true;
     if(r.players.size && [...r.players.values()].every(p=>p.ready)) {
       r.phase="countdown";
-      r.countdownEndsAt=Date.now()+3000;
-      r.countdownTimer=setTimeout(()=>{if(r.phase==="countdown") startQuestion(r);},3000);
+      r.countdownEndsAt=Date.now()+5000;
+      r.countdownTimer=setTimeout(()=>{if(r.phase==="countdown") startQuestion(r);},5000);
     }
     emitRoom(r); cb?.({ok:true,ready:p.ready});
   });
@@ -162,9 +162,9 @@ io.on("connection", socket => {
     const everyoneReady = r.players.size > 0 && [...r.players.values()].every(p=>p.ready);
     if(!everyoneReady) return cb?.({ok:false,message:"아직 준비하지 않은 참가자가 있어."});
     r.phase = "countdown";
-    r.countdownEndsAt = Date.now() + 3000;
+    r.countdownEndsAt = Date.now() + 5000;
     emitRoom(r);
-    r.countdownTimer = setTimeout(() => { if(r.phase === "countdown") startQuestion(r); }, 3000);
+    r.countdownTimer = setTimeout(() => { if(r.phase === "countdown") startQuestion(r); }, 5000);
     cb?.({ok:true});
   });
   socket.on("answer:submit", ({code,answer}, cb) => {
@@ -191,12 +191,13 @@ io.on("connection", socket => {
     if(!r || r.hostId!==socket.id || r.phase!=="playing" || !r.current || r.current.answerShown) return cb?.({ok:false});
     stopTimers(r); r.current.answerShown=true; emitRoom(r); r.resultTimer=setTimeout(()=>prepareRound(r),2000); cb?.({ok:true});
   });
+  socket.on("review:send",({code,message},cb)=>{const r=rooms.get(String(code||"").toUpperCase()),p=r?.players.get(socket.id);if(!p||r.phase!=="finished")return cb?.({ok:false});const value=String(message||"").trim().slice(0,200);if(!value)return cb?.({ok:false});if(Date.now()-(p.lastReview||0)<500)return cb?.({ok:false,message:"잠시 후 다시 전송해 줘."});p.lastReview=Date.now();r.reviewMessages ||= [];r.reviewMessages.push({nickname:p.nickname,rank:p.rank,team:r.teams.find(t=>t.id===p.team)?.name,message:value});if(r.reviewMessages.length>100)r.reviewMessages.shift();emitRoom(r);cb?.({ok:true});});
   socket.on("disconnect", () => {
     recentQuestions.delete(socket.id);
     for(const r of rooms.values()) if(r.players.has(socket.id)) {
       r.players.delete(socket.id);
       if(r.hostId===socket.id) { const next=r.players.keys().next(); if(!next.done) r.hostId=next.value; }
-      if(r.players.size===0) { stopTimers(r); rooms.delete(r.code); } else { if(r.phase==="ready" && [...r.players.values()].every(p=>p.ready)){r.phase="countdown";r.countdownEndsAt=Date.now()+3000;r.countdownTimer=setTimeout(()=>{if(r.phase==="countdown")startQuestion(r);},3000);} emitRoom(r); }
+      if(r.players.size===0) { stopTimers(r); rooms.delete(r.code); } else { if(r.phase==="ready" && [...r.players.values()].every(p=>p.ready)){r.phase="countdown";r.countdownEndsAt=Date.now()+5000;r.countdownTimer=setTimeout(()=>{if(r.phase==="countdown")startQuestion(r);},5000);} emitRoom(r); }
     }
   });
 });
