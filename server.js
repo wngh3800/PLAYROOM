@@ -59,28 +59,26 @@ function finishGame(room) {
   if(room.competition==="team"){const teams=[...room.teams].sort((a,b)=>b.score-a.score);room.lastResult.teams=teams;room.lastResult.winners=teams.filter(t=>t.score===teams[0].score).map(t=>t.name);room.lastResult.losers=teams.filter(t=>t.score===teams[teams.length-1].score).map(t=>t.name);}
   emitRoom(room);
 }
-const recentQuestions = new Map();
-function drawQuestion(room) {
-  const key = room.hostId;
-  const bank = room.questionBank || QUESTION_BANK.filter(q=>[...q.answer].filter(c=>/[가-힣]/.test(c)).length>=3);
-  const id = q => (q.type||"initial") + "|" + q.category + "|" + normalize(q.answer);
-  let seen = recentQuestions.get(key) || new Set();
-  let available = bank.filter(q=>!seen.has(id(q)));
-  if (!available.length) { seen = new Set(); available = bank; }
-  const group=q=>(q.type||"initial")+"|"+q.category;
-  const types=[...new Set(available.map(q=>q.type||"initial"))];
-  const type=types.find(t=>t!==room.lastType)||types[0];
-  const candidates=available.filter(q=>(q.type||"initial")===type);
-  room.categoryCounts ||= {};
-  const groups=[...new Set(candidates.map(group))];
-  const min=Math.min(...groups.map(g=>room.categoryCounts[g]||0));
-  const selected=shuffle(groups.filter(g=>(room.categoryCounts[g]||0)===min))[0];
-  const q=shuffle(candidates.filter(q=>group(q)===selected))[0];
-  room.categoryCounts[selected]=(room.categoryCounts[selected]||0)+1;room.lastType=type;
-  if (!q) return null;
-  seen.add(id(q));
-  recentQuestions.set(key,seen);
-  return q;
+const questionFrequency=new Map();
+const questionId=q=>(q.type||"initial")+"|"+q.category+"|"+normalize(q.answer);
+function drawQuestion(room){
+ const bank=room.questionBank||QUESTION_BANK.filter(q=>[...q.answer].filter(c=>/[가-힣]/.test(c)).length>=3);
+ room.seenQuestions ||= new Set();
+ let available=bank.filter(q=>!room.seenQuestions.has(questionId(q)));
+ if(!available.length){room.seenQuestions.clear();available=bank;}
+ if(!available.length)return null;
+ const frequency=q=>questionFrequency.get(questionId(q))||0;
+ const least=Math.min(...available.map(frequency));
+ available=available.filter(q=>frequency(q)===least);
+ const group=q=>(q.type||"initial")+"|"+q.category;
+ const types=[...new Set(available.map(q=>q.type||"initial"))];
+ const type=types.find(t=>t!==room.lastType)||types[0];
+ const candidates=available.filter(q=>(q.type||"initial")===type);
+ room.categoryCounts ||= {};
+ const groups=[...new Set(candidates.map(group))];
+ const min=Math.min(...groups.map(g=>room.categoryCounts[g]||0));
+ const selected=shuffle(groups.filter(g=>(room.categoryCounts[g]||0)===min))[0];
+ return shuffle(candidates.filter(q=>group(q)===selected))[0];
 }
 function prepareRound(room) {
   stopTimers(room);
@@ -95,6 +93,11 @@ function prepareRound(room) {
 function startQuestion(room) {
   const q = room.pendingQuestion;
   if (!q) return prepareRound(room);
+  const id=questionId(q),group=(q.type||"initial")+"|"+q.category;
+  room.seenQuestions.add(id);
+  questionFrequency.set(id,(questionFrequency.get(id)||0)+1);
+  room.categoryCounts[group]=(room.categoryCounts[group]||0)+1;
+  room.lastType=q.type||"initial";
   room.pendingQuestion = null;
   room.phase = "playing";
   room.countdownEndsAt = null;
