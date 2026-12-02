@@ -3,7 +3,8 @@ const http = require("http");
 const { Server } = require("socket.io");
 const app = express();
 const server = http.createServer(app);
-const io = new Server(server);
+const io = new Server(server,{connectionStateRecovery:{maxDisconnectionDuration:120000,skipMiddlewares:false}});
+const crypto=require('crypto');
 const PORT = process.env.PORT || 3000;
 app.use(express.static("public"));
 
@@ -128,8 +129,8 @@ io.on("connection", socket => {
     const names=Array.isArray(teamNames)?teamNames.map(n=>String(n).trim().slice(0,20)):[];
     if(teamMode&&(names.length<2||names.length>4||names.some(n=>!n)||new Set(names).size!==names.length))return cb?.({ok:false,error:"서로 다른 팀 이름을 2~4개 입력해 줘."});
     const room = {competition:teamMode?"team":"solo",teams:teamMode?names.map((name,id)=>({id,name,score:0})):[],questionBank,mode:selectedMode,code,hostId:socket.id,phase:"lobby",wager:String(wager||"").trim(),targetScore:target,questionNumber:0,players:new Map(),questionPool:shuffle(QUESTION_BANK.filter(q=>[...q.answer.replace(/\s/g,"")].filter(c=>/[가-힣]/.test(c)).length>=3)),pendingQuestion:null,current:null,lastResult:null,hintTimer:null,answerTimer:null,countdownTimer:null,countdownEndsAt:null};
-    room.players.set(socket.id,{id:socket.id,nickname:name,rank:String(rank||"사원"),score:0,team:null,answered:false,ready:false});
-    rooms.set(code,room); socket.join(code); cb?.({ok:true,code,room:publicRoom(room)});
+    room.players.set(socket.id,{id:socket.id,resumeToken:crypto.randomBytes(24).toString("hex"),nickname:name,rank:String(rank||"사원"),score:0,team:null,answered:false,ready:false});
+    rooms.set(code,room); socket.join(code); cb?.({ok:true,code,resumeToken:room.players.get(socket.id).resumeToken,room:publicRoom(room)});
   });
   socket.on("room:join", ({code,nickname,rank}, cb) => {
     const room = rooms.get(String(code||"").toUpperCase());
@@ -139,11 +140,12 @@ io.on("connection", socket => {
     const name = String(nickname||"").trim().slice(0,12);
     if (!name) return cb?.({ok:false,error:"닉네임을 입력해 줘."});
     if ([...room.players.values()].some(p=>p.nickname===name)) return cb?.({ok:false,error:"이미 사용 중인 닉네임이야."});
-    room.players.set(socket.id,{id:socket.id,nickname:name,rank:String(rank||"사원"),score:0,team:null,answered:false,ready:false});
-    socket.join(room.code); emitRoom(room); cb?.({ok:true,room:publicRoom(room)});
+    room.players.set(socket.id,{id:socket.id,resumeToken:crypto.randomBytes(24).toString("hex"),nickname:name,rank:String(rank||"사원"),score:0,team:null,answered:false,ready:false});
+    socket.join(room.code); emitRoom(room); cb?.({ok:true,resumeToken:room.players.get(socket.id).resumeToken,room:publicRoom(room)});
   });
   socket.on("team:select",({code,team},cb)=>{const r=rooms.get(String(code||"").toUpperCase()),p=r?.players.get(socket.id);if(!p||r.phase!=="lobby"||r.competition!=="team"||!r.teams.some(t=>t.id===team))return cb?.({ok:false});p.team=team;emitRoom(r);cb?.({ok:true});});
-  socket.on("room:sync", ({code}, cb) => { const r=rooms.get(String(code||"").toUpperCase()); if(r && r.players.has(socket.id)) cb?.({ok:true,room:publicRoom(r)}); else cb?.({ok:false}); });
+  socket.on("room:resume",({code,token},cb)=>{const r=rooms.get(String(code||"").toUpperCase());const p=r&&[...r.players.values()].find(p=>p.resumeToken===token&&typeof token==="string");if(!p)return cb?.({ok:false});const old=p.id;if(old!==socket.id&&io.sockets.sockets.has(old))return cb?.({ok:false});clearTimeout(p.disconnectTimer);p.disconnectTimer=null;r.players.delete(old);p.id=socket.id;r.players.set(socket.id,p);if(r.hostId===old)r.hostId=socket.id;socket.join(r.code);emitRoom(r);cb?.({ok:true,room:publicRoom(r)});});
+  socket.on("room:sync", ({code}, cb) => { const r=rooms.get(String(code||"").toUpperCase()); if(r && r.players.has(socket.id)) {clearTimeout(r.players.get(socket.id).disconnectTimer);r.players.get(socket.id).disconnectTimer=null;socket.join(r.code);cb?.({ok:true,room:publicRoom(r)});} else cb?.({ok:false}); });
   socket.on("game:start", ({code}, cb) => {
     const r=rooms.get(String(code||"").toUpperCase());
     if(!r || r.hostId!==socket.id || r.phase!=="lobby") return cb?.({ok:false,message:"방장만 게임을 시작할 수 있어."});
@@ -152,7 +154,7 @@ io.on("connection", socket => {
   });
   socket.on("round:ready", ({code,ready}, cb) => {
     const r=rooms.get(String(code||"").toUpperCase()), p=r?.players.get(socket.id);
-    if(!r || r.phase!=="ready" || !p) return cb?.({ok:false});
+    if(!r || r.phase!=="ready" || !p) return cb?.({ok:false,room:r&&p?publicRoom(r):null});
     p.ready = ready === false ? false : true;
     if(r.players.size && [...r.players.values()].every(p=>p.ready)) {
       r.phase="countdown";
@@ -198,13 +200,7 @@ io.on("connection", socket => {
     stopTimers(r); r.current.answerShown=true; emitRoom(r); r.resultTimer=setTimeout(()=>prepareRound(r),2000); cb?.({ok:true});
   });
   socket.on("review:send",({code,message},cb)=>{const r=rooms.get(String(code||"").toUpperCase()),p=r?.players.get(socket.id);if(!p||r.phase!=="finished")return cb?.({ok:false});const value=String(message||"").trim().slice(0,200);if(!value)return cb?.({ok:false});if(Date.now()-(p.lastReview||0)<500)return cb?.({ok:false,message:"잠시 후 다시 전송해 줘."});p.lastReview=Date.now();r.reviewMessages ||= [];r.reviewMessages.push({nickname:p.nickname,rank:p.rank,team:r.teams.find(t=>t.id===p.team)?.name,message:value});if(r.reviewMessages.length>100)r.reviewMessages.shift();emitRoom(r);cb?.({ok:true});});
-  socket.on("disconnect", () => {
-    recentQuestions.delete(socket.id);
-    for(const r of rooms.values()) if(r.players.has(socket.id)) {
-      r.players.delete(socket.id);
-      if(r.hostId===socket.id) { const next=r.players.keys().next(); if(!next.done) r.hostId=next.value; }
-      if(r.players.size===0) { stopTimers(r); rooms.delete(r.code); } else { if(r.phase==="ready" && [...r.players.values()].every(p=>p.ready)){r.phase="countdown";r.countdownEndsAt=Date.now()+5000;r.countdownTimer=setTimeout(()=>{if(r.phase==="countdown")startQuestion(r);},5000);} emitRoom(r); }
-    }
-  });
+  socket.on("disconnect",()=>{for(const r of rooms.values()){const p=r.players.get(socket.id);if(!p)continue;clearTimeout(p.disconnectTimer);p.disconnectTimer=setTimeout(()=>{if(io.sockets.sockets.has(socket.id)||r.players.get(socket.id)!==p)return;r.players.delete(socket.id);if(r.hostId===socket.id)r.hostId=r.players.keys().next().value;if(!r.players.size){stopTimers(r);rooms.delete(r.code);return;}if(r.phase==="ready"&&[...r.players.values()].every(p=>p.ready)){r.phase="countdown";r.countdownEndsAt=Date.now()+5000;r.countdownTimer=setTimeout(()=>{if(r.phase==="countdown")startQuestion(r);},5000);}emitRoom(r);},120000);}});
+
 });
 server.listen(PORT,"0.0.0.0",()=>console.log(`PLAYROOM running on http://localhost:${PORT}`));
